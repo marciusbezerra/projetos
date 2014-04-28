@@ -1,0 +1,43 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="MasterPage.master.cs" Inherits="MasterPage" %>
+<%@ Register Assembly="System.Web.Extensions, Version=1.0.61025.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35"
+    Namespace="System.Web.UI" TagPrefix="asp" %>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head runat="server">
+    <title>ASP.NET Project</title>
+    <link href="StyleSheet.css" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <asp:ScriptManager id="ScriptManager1" runat="server">
+        </asp:ScriptManager>
+        Usuário Atual:
+        <asp:LoginName ID="LoginName1" runat="server" />  
+        <asp:HyperLink ID="lnkMudarSenha" NavigateUrl="~/mudar_senha.aspx" runat="server">[Mudar senha]</asp:HyperLink>&nbsp;
+        
+        <br />
+        <div class="buttonscontainer">
+            <div class="buttons">
+                <table cellspacing="4" cellpadding="2">
+                    <tr>
+                        <td>
+                            <a href="projetos.aspx">Projetos</a></td>
+                        <td>
+                            <a href="tarefas.aspx">Tarefas</a></td>
+                        <td>
+                            <a href="usuarios.aspx">Usuários</a></td>
+                        <td>
+                            <a href="status.aspx">Status</a></td>
+                        <td>
+                            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</td>
+                        <td>
+                            <asp:LinkButton ID="lnkSair" runat="server" OnClick="lnkSair_Click">Sair</asp:LinkButton>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        <asp:ContentPlaceHolder ID="ConteudoPrincipal" runat="server">
+        </asp:ContentPlaceHolder>
+    </form>
+</body>
+</html>
